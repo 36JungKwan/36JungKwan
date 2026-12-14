@@ -40,9 +40,16 @@
   <img alt="Do Trung Quan Neofetch Card" src="./assets/neofetch-light.svg" width="100%" />
 </picture>
 
-</div>
+<br />
 
----
+<!-- Animated Signal Divider -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-light.svg" width="100%" />
+</picture>
+
+</div>
 
 ### Live Academic & Writing Feed
 
@@ -52,7 +59,31 @@
 - <sub>Auto-synced via GitHub Actions</sub>
 <!-- LIVE_SYNC:END -->
 
----
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+    <img alt="" src="./assets/divider-light.svg" width="100%" />
+  </picture>
+</div>
+
+### Research & Engineering Topology
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/graph-light.svg" />
+    <img alt="Research and Engineering Topology" src="./assets/graph-light.svg" width="100%" />
+  </picture>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+    <img alt="" src="./assets/divider-light.svg" width="100%" />
+  </picture>
+</div>
 
 ### Selected Publications (6 Peer-Reviewed Papers)
 
@@ -65,15 +96,42 @@
 | **ATC 2026** | **IHNSplice: Robust Splice Site Prediction Under Class Imbalance via NT Embeddings** *(Bioinformatics)* | **Co-Author** &bull; 0.9319 AUPRC under 100:1:1 imbalance | [Code](https://github.com/36JungKwan/IHNSplice) &bull; [PDF](https://36jungkwan.github.io/pubs/ihnsplice.pdf) |
 | **ECTI-CON 2026** | **Benchmarking DNA Foundation Models for Splice Site Prediction Across Context Lengths** *(Bioinformatics)* | **Co-Author** &bull; 0.8782 Peak MCC (NT-500M) | [Code](https://github.com/Lan0-NTD/Splice_FMs_seq_lengths) &bull; [IEEE](https://ieeexplore.ieee.org/abstract/document/11608505/) |
 
----
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+    <img alt="" src="./assets/divider-light.svg" width="100%" />
+  </picture>
+</div>
 
 ### Core Tech Stack
 
-- **AI / ML & Research:** `PyTorch` &bull; `TensorFlow` &bull; `Hugging Face` &bull; `Scikit-learn` &bull; `XGBoost / LightGBM` &bull; `LangChain / LangGraph` &bull; `MediaPipe` &bull; `WhisperX`
-- **Backend & Databases:** `Python` &bull; `FastAPI` &bull; `TypeScript / JavaScript` &bull; `Node.js` &bull; `PostgreSQL (pgvector)` &bull; `Qdrant` &bull; `Memgraph (Cypher)`
-- **Cloud, Edge & Tooling:** `AWS (Bedrock, Lambda, Textract, Rekognition)` &bull; `Docker` &bull; `Terraform` &bull; `WebRTC / WebSockets` &bull; `ESP32` &bull; `Git / Linux`
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,ts,js,pytorch,tensorflow,sklearn,opencv,fastapi,nodejs,astro,postgres,aws,docker,terraform,git,linux&perline=8&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,ts,js,pytorch,tensorflow,sklearn,opencv,fastapi,nodejs,astro,postgres,aws,docker,terraform,git,linux&perline=8&theme=light" />
+    <img alt="Core Tech Stack Icons" src="https://skillicons.dev/icons?i=python,ts,js,pytorch,tensorflow,sklearn,opencv,fastapi,nodejs,astro,postgres,aws,docker,terraform,git,linux&perline=8&theme=light" />
+  </picture>
 
----
+  <br /><br />
+
+  <p>
+    <img src="https://img.shields.io/badge/Hugging_Face-Foundation_Models-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" />
+    <img src="https://img.shields.io/badge/LangChain_%2F_LangGraph-Multi--Agent-0D9488?style=flat-square" alt="LangGraph" />
+    <img src="https://img.shields.io/badge/Qdrant_%26_pgvector-Vector_Search-0F766E?style=flat-square" alt="Vector DB" />
+    <img src="https://img.shields.io/badge/Memgraph-Cypher_Graph_ML-8B5CF6?style=flat-square" alt="Memgraph" />
+    <img src="https://img.shields.io/badge/WebRTC_%26_WebSockets-Real--Time_Audio-0284C7?style=flat-square" alt="WebRTC" />
+    <img src="https://img.shields.io/badge/ESP32-Edge_AI-334155?style=flat-square&logo=espressif&logoColor=white" alt="ESP32" />
+  </p>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+    <img alt="" src="./assets/divider-light.svg" width="100%" />
+  </picture>
+</div>
 
 ### GitHub Metrics & Contribution Snake
 
@@ -93,6 +151,15 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake.svg" />
   <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake.svg" width="100%" />
+</picture>
+
+<br />
+
+<!-- Terminal Lualine Status Footer -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+  <img alt="Terminal Status Footer" src="./assets/footer-light.svg" width="100%" />
 </picture>
 
 </div>
