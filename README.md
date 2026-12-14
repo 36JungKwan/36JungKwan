@@ -143,7 +143,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-  <img alt="GitHub Metrics and Coding Habits" src="./assets/metrics-light.svg" width="540" />
+  <img alt="GitHub Metrics and Coding Habits" src="./assets/metrics-light.svg" width="100%" />
 </picture>
 
 <br /><br />

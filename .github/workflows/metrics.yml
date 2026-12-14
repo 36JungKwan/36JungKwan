@@ -2,7 +2,7 @@ name: Generate Self-Hosted GitHub Metrics
 
 on:
   schedule:
-    - cron: "0 2 * * 0"
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,41 +15,20 @@ concurrency:
 jobs:
   build-metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Generate Light Mode Metrics SVG
-        uses: lowlighter/metrics@latest
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
-          filename: assets/metrics-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: header, repositories
-          config_timezone: Asia/Ho_Chi_Minh
-          plugin_languages: yes
-          plugin_languages_limit: 6
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
-          extras_css: |
-            svg { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; }
-            .blue, .accent { fill: #0d9488 !important; color: #0d9488 !important; }
+          python-version: "3.11"
 
-      - name: Generate Dark Mode Metrics SVG
-        uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: header, repositories
-          config_timezone: Asia/Ho_Chi_Minh
-          plugin_languages: yes
-          plugin_languages_limit: 6
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
-          extras_css: |
-            svg { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #cbd5e1; }
-            h2, .h2, .field { color: #f1f5f9 !important; }
-            .blue, .accent { fill: #2dd4bf !important; color: #2dd4bf !important; }
+      - name: Generate Light & Dark Metrics SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_metrics.py
 
       - name: Commit updated metrics SVGs
         run: |
