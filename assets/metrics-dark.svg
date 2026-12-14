@@ -1,41 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 202" width="840" height="202" role="img" aria-label="GitHub Metrics and Coding Habits">
-  <defs>
-    <clipPath id="lang-clip-dark">
-      <rect x="28" y="78" width="368" height="10" rx="5"/>
-    </clipPath>
-  </defs>
-
-  <rect x="1" y="1" width="838" height="200" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <path d="M 1 15 Q 1 1 15 1 L 825 1 Q 839 1 839 15 L 839 42 L 1 42 Z" fill="#1e293b"/>
-  <line x1="1" y1="42" x2="839" y2="42" stroke="#1e293b" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 258" width="840" height="258" role="img" aria-label="GitHub Engineering Telemetry">
+  <rect x="1" y="1" width="838" height="256" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 1 15 Q 1 1 15 1 L 825 1 Q 839 1 839 15 L 839 38 L 1 38 Z" fill="#1e293b"/>
+  <line x1="1" y1="38" x2="839" y2="38" stroke="#334155" stroke-width="1.2"/>
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <!-- Top Telemetry Bar -->
-    <text x="28" y="26" font-size="12" font-weight="700" fill="#2dd4bf">$ gh stats --user 36JungKwan --tz UTC+7</text>
+    <!-- Top Bar -->
+    <text x="20" y="24" font-size="11.5" font-weight="700" fill="#2dd4bf">$ gh telemetry --user 36JungKwan --multi-repo</text>
+    <rect x="656" y="8" width="164" height="22" rx="6" fill="#042f2e" stroke="#334155" stroke-width="1"/>
+    <text x="738" y="23" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2dd4bf">● Auto-Synced (UTC+7)</text>
 
-    <rect x="536" y="10" width="86" height="22" rx="6" fill="#042f2e" stroke="#1e293b" stroke-width="1"/>
-    <text x="579" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#2dd4bf">Repos: 20</text>
+    <!-- 4 KPI Cards -->
+    <rect x="20" y="52" width="191" height="62" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/><text x="34" y="70" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#2dd4bf">REPOSITORIES</text><text x="34" y="91" font-size="15.5" font-weight="800" fill="#f8fafc">27+ Active</text><text x="34" y="106" font-size="10" fill="#94a3b8">Owned &amp; Team Collab</text><rect x="223" y="52" width="191" height="62" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/><text x="237" y="70" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#2dd4bf">TOTAL COMMITS</text><text x="237" y="91" font-size="15.5" font-weight="800" fill="#f8fafc">398</text><text x="237" y="106" font-size="10" fill="#94a3b8">Across Research &amp; Apps</text><rect x="426" y="52" width="191" height="62" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/><text x="440" y="70" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#2dd4bf">COMMUNITY</text><text x="440" y="91" font-size="15.5" font-weight="800" fill="#f8fafc">3 ★ / 5 ⑂</text><text x="440" y="106" font-size="10" fill="#94a3b8">6 GitHub Followers</text><rect x="629" y="52" width="191" height="62" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/><text x="643" y="70" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#2dd4bf">OUTPUT TRACK</text><text x="643" y="91" font-size="15.5" font-weight="800" fill="#f8fafc">6 Papers • 5 Apps</text><text x="643" y="106" font-size="10" fill="#94a3b8">TAIMMA • ATC • FISAT</text>
 
-    <rect x="630" y="10" width="84" height="22" rx="6" fill="#042f2e" stroke="#1e293b" stroke-width="1"/>
-    <text x="672" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#2dd4bf">Stars: 0</text>
+    <!-- 3 Bottom Panels -->
+    <rect x="20" y="126" width="262" height="116" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <text x="34" y="144" font-size="11" font-weight="800" fill="#f8fafc">TOP LANGUAGES</text>
+    <text x="272" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="#2dd4bf">Multi-Repo</text>
+    <circle cx="38" cy="158" r="4" fill="#a78bfa"/><text x="48" y="162" font-size="11" font-weight="600" fill="#f8fafc">Jupyter</text><rect x="122" y="154" width="112" height="7" rx="3.5" fill="#0f172a"/><rect x="122" y="154" width="112" height="7" rx="3.5" fill="#a78bfa"/><text x="272" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">92%</text><circle cx="38" cy="179" r="4" fill="#2dd4bf"/><text x="48" y="183" font-size="11" font-weight="600" fill="#f8fafc">Python</text><rect x="122" y="175" width="112" height="7" rx="3.5" fill="#0f172a"/><rect x="122" y="175" width="8" height="7" rx="3.5" fill="#2dd4bf"/><text x="272" y="183" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">5%</text><circle cx="38" cy="200" r="4" fill="#facc15"/><text x="48" y="204" font-size="11" font-weight="600" fill="#f8fafc">JavaScript</text><rect x="122" y="196" width="112" height="7" rx="3.5" fill="#0f172a"/><rect x="122" y="196" width="8" height="7" rx="3.5" fill="#facc15"/><text x="272" y="204" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">3%</text><circle cx="38" cy="221" r="4" fill="#38bdf8"/><text x="48" y="225" font-size="11" font-weight="600" fill="#f8fafc">TypeScript</text><rect x="122" y="217" width="112" height="7" rx="3.5" fill="#0f172a"/><rect x="122" y="217" width="8" height="7" rx="3.5" fill="#38bdf8"/><text x="272" y="225" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">0%</text>
 
-    <rect x="722" y="10" width="92" height="22" rx="6" fill="#042f2e" stroke="#1e293b" stroke-width="1"/>
-    <text x="768" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#2dd4bf">Fans: 6</text>
+    <rect x="294" y="126" width="252" height="116" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <text x="308" y="144" font-size="11" font-weight="800" fill="#f8fafc">WEEKLY RHYTHM</text>
+    <text x="532" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="#2dd4bf">Peak: Wed</text>
+    <rect x="314" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="314" y="193" width="18" height="23" rx="4" fill="#38bdf8"/><text x="323" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Mon</text><rect x="347" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="347" y="208" width="18" height="8" rx="4" fill="#38bdf8"/><text x="356" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Tue</text><rect x="380" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="380" y="162" width="18" height="54" rx="4" fill="#2dd4bf"/><text x="389" y="231" text-anchor="middle" font-size="10" font-weight="800" fill="#2dd4bf">Wed</text><rect x="413" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="413" y="208" width="18" height="8" rx="4" fill="#38bdf8"/><text x="422" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Thu</text><rect x="446" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="446" y="193" width="18" height="23" rx="4" fill="#38bdf8"/><text x="455" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Fri</text><rect x="479" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="479" y="201" width="18" height="15" rx="4" fill="#38bdf8"/><text x="488" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Sat</text><rect x="512" y="162" width="18" height="54" rx="4" fill="#0f172a"/><rect x="512" y="201" width="18" height="15" rx="4" fill="#38bdf8"/><text x="521" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">Sun</text>
 
-    <!-- Left Column: Top Languages -->
-    <text x="28" y="65" font-size="12.5" font-weight="700" fill="#f1f5f9">Top Languages</text>
-    <rect x="28" y="78" width="368" height="10" rx="5" fill="#1e293b"/>
-    <g clip-path="url(#lang-clip-dark)">
-      <rect x="28.0" y="78" width="348.5" height="10" fill="#a78bfa"/><rect x="376.5" y="78" width="16.9" height="10" fill="#2dd4bf"/><rect x="393.4" y="78" width="1.5" height="10" fill="#38bdf8"/><rect x="394.9" y="78" width="0.7" height="10" fill="#fb923c"/><rect x="395.6" y="78" width="0.4" height="10" fill="#fb7185"/><rect x="396.0" y="78" width="0.0" height="10" fill="#5eead4"/>
-    </g>
-    <circle cx="33" cy="108" r="4.5" fill="#a78bfa"/><text x="44" y="112" font-size="11.5" font-weight="600" fill="#f1f5f9">Jupyter <tspan fill="#94a3b8" font-weight="500">94.7%</tspan></text><circle cx="223" cy="108" r="4.5" fill="#2dd4bf"/><text x="234" y="112" font-size="11.5" font-weight="600" fill="#f1f5f9">Python <tspan fill="#94a3b8" font-weight="500">4.6%</tspan></text><circle cx="33" cy="132" r="4.5" fill="#38bdf8"/><text x="44" y="136" font-size="11.5" font-weight="600" fill="#f1f5f9">TypeScript <tspan fill="#94a3b8" font-weight="500">0.4%</tspan></text><circle cx="223" cy="132" r="4.5" fill="#fb923c"/><text x="234" y="136" font-size="11.5" font-weight="600" fill="#f1f5f9">Astro <tspan fill="#94a3b8" font-weight="500">0.2%</tspan></text><circle cx="33" cy="156" r="4.5" fill="#fb7185"/><text x="44" y="160" font-size="11.5" font-weight="600" fill="#f1f5f9">HTML <tspan fill="#94a3b8" font-weight="500">0.1%</tspan></text><circle cx="223" cy="156" r="4.5" fill="#5eead4"/><text x="234" y="160" font-size="11.5" font-weight="600" fill="#f1f5f9">MDX <tspan fill="#94a3b8" font-weight="500">0.1%</tspan></text>
-
-    <!-- Center Divider -->
-    <line x1="420" y1="54" x2="420" y2="186" stroke="#1e293b" stroke-width="1.2"/>
-
-    <!-- Right Column: Coding Habits -->
-    <text x="444" y="65" font-size="12.5" font-weight="700" fill="#f1f5f9">Coding Habits (UTC+7)</text>
-    <text x="812" y="65" text-anchor="end" font-size="11" font-weight="700" fill="#2dd4bf">Peak: Afternoon</text>
-    <text x="444" y="86" font-size="11.5" font-weight="500" fill="#f1f5f9">Morning</text><rect x="526" y="77" width="205" height="10" rx="5" fill="#1e293b"/><rect x="526" y="77" width="35" height="10" rx="5" fill="#38bdf8"/><text x="742" y="86" font-size="11" font-weight="500" fill="#94a3b8">17% (3)</text><text x="444" y="112" font-size="11.5" font-weight="700" fill="#f1f5f9">Afternoon</text><rect x="526" y="103" width="205" height="10" rx="5" fill="#1e293b"/><rect x="526" y="103" width="68" height="10" rx="5" fill="#2dd4bf"/><text x="742" y="112" font-size="11" font-weight="700" fill="#94a3b8">33% (6)</text><text x="444" y="138" font-size="11.5" font-weight="500" fill="#f1f5f9">Evening</text><rect x="526" y="129" width="205" height="10" rx="5" fill="#1e293b"/><rect x="526" y="129" width="57" height="10" rx="5" fill="#38bdf8"/><text x="742" y="138" font-size="11" font-weight="500" fill="#94a3b8">28% (5)</text><text x="444" y="164" font-size="11.5" font-weight="500" fill="#f1f5f9">Night</text><rect x="526" y="155" width="205" height="10" rx="5" fill="#1e293b"/><rect x="526" y="155" width="45" height="10" rx="5" fill="#38bdf8"/><text x="742" y="164" font-size="11" font-weight="500" fill="#94a3b8">22% (4)</text>
+    <rect x="558" y="126" width="262" height="116" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+    <text x="572" y="144" font-size="11" font-weight="800" fill="#f8fafc">CODING WINDOW</text>
+    <text x="806" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="#2dd4bf">Peak: Afternoon</text>
+    <text x="576" y="162" font-size="11" font-weight="600" fill="#f8fafc">Morning</text><rect x="650" y="154" width="108" height="7" rx="3.5" fill="#0f172a"/><rect x="650" y="154" width="56" height="7" rx="3.5" fill="#38bdf8"/><text x="806" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">17%</text><text x="576" y="183" font-size="11" font-weight="700" fill="#f8fafc">Afternoon</text><rect x="650" y="175" width="108" height="7" rx="3.5" fill="#0f172a"/><rect x="650" y="175" width="108" height="7" rx="3.5" fill="#2dd4bf"/><text x="806" y="183" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">33%</text><text x="576" y="204" font-size="11" font-weight="600" fill="#f8fafc">Evening</text><rect x="650" y="196" width="108" height="7" rx="3.5" fill="#0f172a"/><rect x="650" y="196" width="92" height="7" rx="3.5" fill="#38bdf8"/><text x="806" y="204" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">28%</text><text x="576" y="225" font-size="11" font-weight="600" fill="#f8fafc">Night</text><rect x="650" y="217" width="108" height="7" rx="3.5" fill="#0f172a"/><rect x="650" y="217" width="72" height="7" rx="3.5" fill="#38bdf8"/><text x="806" y="225" text-anchor="end" font-size="10.5" font-weight="700" fill="#94a3b8">22%</text>
   </g>
 </svg>
