@@ -1,27 +1,26 @@
 <div align="center">
 
-<!-- Terminal Typing Header: Light & Dark Mode Adaptive -->
-<a href="https://36jungkwan.github.io/#gh-light-mode-only">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=0D9488&center=true&vCenter=true&width=720&lines=%7E%2Fhello-im-kwan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
-</a>
-<a href="https://36jungkwan.github.io/#gh-dark-mode-only">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=2DD4BF&center=true&vCenter=true&width=720&lines=%7E%2Fhello-im-kwan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
+<!-- Animated Terminal Header -->
+<a href="https://36jungkwan.github.io/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+    <img alt="Do Trung Quan Terminal Header" src="./assets/header-light.svg" width="100%" />
+  </picture>
 </a>
 
-<p>
-  <strong>AI Research Assistant @ AiTA Lab, FPT University</strong> &bull; Ho Chi Minh City, Vietnam
-</p>
+<br />
 
-<!-- Quick Action Badges -->
+<!-- Quick Navigation Badges -->
 <p>
   <a href="https://36jungkwan.github.io/">
     <img src="https://img.shields.io/badge/Portfolio-36jungkwan.github.io-0D9488?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://36jungkwan.github.io/resume-1page.pdf">
-    <img src="https://img.shields.io/badge/Resume-1--Page_PDF-0F766E?style=for-the-badge&logo=readthedocs&logoColor=white" alt="1-Page Resume" />
+    <img src="https://img.shields.io/badge/Resume-1--Page_PDF-0F766E?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume 1-Page" />
   </a>
   <a href="https://36jungkwan.github.io/cv-full.pdf">
-    <img src="https://img.shields.io/badge/Full_CV-2--Page_PDF-334155?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Full CV" />
+    <img src="https://img.shields.io/badge/Full_CV-2--Page_PDF-334155?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Full CV 2-Page" />
   </a>
   <a href="https://scholar.google.com/citations?user=Jiz3Ey4AAAAJ&hl=vi">
     <img src="https://img.shields.io/badge/Google_Scholar-6_Papers-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
@@ -34,16 +33,24 @@
   </a>
 </p>
 
-</div>
+<!-- Neofetch System Card -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/neofetch-light.svg" />
+  <img alt="Do Trung Quan Neofetch Card" src="./assets/neofetch-light.svg" width="100%" />
+</picture>
 
-> **Current Focus:** Concluding my undergraduate capstone thesis on *Multimodal Fusion of DNA & Protein Foundation Models for Missense Variant Pathogenicity Prediction* (expected graduation **Jan. 2027**). Open to **AI Engineer** and **AI Researcher** roles.
+</div>
 
 ---
 
-### Dual-Track Focus
+### Live Academic & Writing Feed
 
-- **AI Research (`AiTA Lab, FPT University`):** Multimodal representation learning across **Genomic & Protein Foundation Models** (Nucleotide Transformer, ESM), **Vietnamese Speaker Verification** (WavLM, ECAPA-TDNN, dynamic gating), and **Data-Centric UAV Computer Vision** (YOLO, RT-DETR, SAM 2.1).
-- **AI Engineering (`Production & Hackathons`):** End-to-end systems spanning **Graph Anti-Money Laundering** under 1:980 imbalance (*MuleHunter AI*), **Edge Multimodal Sign Language AI** on ESP32 (*BlindtoBright*), **Real-Time WebRTC Voice Interviews** (*INTER-VIET*), and **AWS Serverless / Multi-Agent RAG** (*MapVibe*, *GOVIETNAMEZE*).
+<!-- LIVE_SYNC:START -->
+- **Academic Tracking ([Google Scholar](https://scholar.google.com/citations?user=Jiz3Ey4AAAAJ&hl=vi)):** **6** Peer-Reviewed Papers
+- **Latest Technical Notes ([36jungkwan.github.io/notes](https://36jungkwan.github.io/notes)):** Upcoming deep-dives on *Multimodal Variant Pathogenicity* & *Graph AML under 1:980 Imbalance*.
+- <sub>Auto-synced via GitHub Actions</sub>
+<!-- LIVE_SYNC:END -->
 
 ---
 
@@ -68,26 +75,24 @@
 
 ---
 
-### GitHub Activity
+### GitHub Metrics & Contribution Snake
 
 <div align="center">
 
-<!-- Light Mode Stats -->
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=36JungKwan&show_icons=true&hide_border=true&title_color=0D9488&icon_color=0D9488&text_color=334155&bg_color=FFFFFF#gh-light-mode-only" height="165" alt="GitHub Stats Light" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=36JungKwan&layout=compact&hide_border=true&title_color=0D9488&text_color=334155&bg_color=FFFFFF#gh-light-mode-only" height="165" alt="Top Languages Light" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=36JungKwan&hide_border=true&ring=0D9488&fire=0D9488&currStreakLabel=0D9488&sideLabels=334155&dates=64748B&background=FFFFFF#gh-light-mode-only" alt="GitHub Streak Light" />
-</p>
+<!-- Self-Hosted GitHub Metrics & Coding Habits -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
+  <img alt="GitHub Metrics and Coding Habits" src="./assets/metrics-light.svg" width="100%" />
+</picture>
 
-<!-- Dark Mode Stats -->
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=36JungKwan&show_icons=true&hide_border=true&title_color=2DD4BF&icon_color=2DD4BF&text_color=CBD5E1&bg_color=0F172A#gh-dark-mode-only" height="165" alt="GitHub Stats Dark" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=36JungKwan&layout=compact&hide_border=true&title_color=2DD4BF&text_color=CBD5E1&bg_color=0F172A#gh-dark-mode-only" height="165" alt="Top Languages Dark" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=36JungKwan&hide_border=true&ring=2DD4BF&fire=2DD4BF&currStreakLabel=2DD4BF&sideLabels=CBD5E1&dates=94A3B8&background=0F172A#gh-dark-mode-only" alt="GitHub Streak Dark" />
-</p>
+<br />
+
+<!-- Teal Contribution Snake -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake.svg" />
+  <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/36JungKwan/36JungKwan/output/github-contribution-grid-snake.svg" width="100%" />
+</picture>
 
 </div>

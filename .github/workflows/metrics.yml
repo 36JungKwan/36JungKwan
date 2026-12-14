@@ -1,0 +1,60 @@
+name: Generate Self-Hosted GitHub Metrics
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Light Mode Metrics SVG
+        uses: lowlighter/metrics@latest
+        with:
+          filename: assets/metrics-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: header, activity, community, repositories
+          config_timezone: Asia/Ho_Chi_Minh
+          plugin_languages: yes
+          plugin_languages_limit: 6
+          plugin_habits: yes
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_from: 200
+          extras_css: |
+            svg { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; }
+            .blue, .accent { fill: #0d9488 !important; color: #0d9488 !important; }
+
+      - name: Generate Dark Mode Metrics SVG
+        uses: lowlighter/metrics@latest
+        with:
+          filename: assets/metrics-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: header, activity, community, repositories
+          config_timezone: Asia/Ho_Chi_Minh
+          plugin_languages: yes
+          plugin_languages_limit: 6
+          plugin_habits: yes
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_from: 200
+          extras_css: |
+            svg { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #cbd5e1; }
+            h2, .h2, .field { color: #f1f5f9 !important; }
+            .blue, .accent { fill: #2dd4bf !important; color: #2dd4bf !important; }
+
+      - name: Commit updated metrics SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/metrics-light.svg assets/metrics-dark.svg
+          git diff --staged --quiet || git commit -m "chore(metrics): update self-hosted github metrics [skip ci]"
+          git push
