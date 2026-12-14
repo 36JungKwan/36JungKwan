@@ -2,10 +2,10 @@
 
 <!-- Terminal Typing Header: Light & Dark Mode Adaptive -->
 <a href="https://36jungkwan.github.io/#gh-light-mode-only">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=0D9488&center=true&vCenter=true&width=720&lines=%7E%2Fdo-trung-quan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=0D9488&center=true&vCenter=true&width=720&lines=%7E%2Fhello-im-kwan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
 </a>
 <a href="https://36jungkwan.github.io/#gh-dark-mode-only">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=2DD4BF&center=true&vCenter=true&width=720&lines=%7E%2Fdo-trung-quan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3200&pause=1000&color=2DD4BF&center=true&vCenter=true&width=720&lines=%7E%2Fhello-im-kwan+%24+AI+Engineer+%26+AI+Researcher;Multimodal+Learning%3A+Genomics+%7C+Speech+%7C+Vision;Production+RAG%2C+Graph+ML+%26+Edge+AI+Systems" alt="Do Trung Quan Terminal Header" />
 </a>
 
 <p>
