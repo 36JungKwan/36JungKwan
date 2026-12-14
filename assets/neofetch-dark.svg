@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 236" width="840" height="236" role="img" aria-label="Do Trung Quan Neofetch System Card Dark">
+  <rect x="1" y="1" width="838" height="234" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <g transform="translate(36, 26)">
+    <rect x="0" y="0" width="176" height="184" rx="12" fill="#042f2e" stroke="#115e59" stroke-width="1.2" />
+    <path d="M52,24 C124,48 124,72 52,96 C124,120 124,144 52,164" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M124,24 C52,48 52,72 124,96 C52,120 52,144 124,164" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+
+    
+    <line x1="66" y1="36" x2="110" y2="36" stroke="#115e59" stroke-width="2" />
+    <line x1="88" y1="60" x2="88" y2="60" stroke="#2dd4bf" stroke-width="3" />
+    <line x1="66" y1="84" x2="110" y2="84" stroke="#115e59" stroke-width="2" />
+    <line x1="66" y1="108" x2="110" y2="108" stroke="#0c4a6e" stroke-width="2" />
+    <line x1="66" y1="132" x2="110" y2="132" stroke="#115e59" stroke-width="2" />
+    <line x1="66" y1="154" x2="110" y2="154" stroke="#0c4a6e" stroke-width="2" />
+
+    
+    <circle cx="52" cy="24" r="4.5" fill="#2dd4bf">
+      <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="124" cy="24" r="4.5" fill="#38bdf8" />
+    <circle cx="88" cy="60" r="5" fill="#5eead4">
+      <animate attributeName="r" values="4.5;6.5;4.5" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="52" cy="96" r="4.5" fill="#2dd4bf" />
+    <circle cx="124" cy="96" r="4.5" fill="#38bdf8" />
+    <circle cx="88" cy="132" r="5" fill="#5eead4">
+      <animate attributeName="r" values="4.5;6.5;4.5" dur="1.9s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="52" cy="164" r="4.5" fill="#38bdf8" />
+    <circle cx="124" cy="164" r="4.5" fill="#2dd4bf" />
+
+    <text x="88" y="177" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#5eead4">
+      MULTIMODAL AI
+    </text>
+  </g>
+
+  
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <text x="238" y="46" font-size="14.5" font-weight="700" fill="#2dd4bf">quan@aita-lab</text>
+    <text x="238" y="63" fill="#334155">----------------------------------------------------------</text>
+
+    <text x="238" y="85" font-weight="700" fill="#5eead4">Role      :</text>
+    <text x="334" y="85" fill="#e2e8f0">AI Engineer &amp; AI Researcher (FPT University)</text>
+
+    <text x="238" y="107" font-weight="700" fill="#5eead4">Research  :</text>
+    <text x="334" y="107" fill="#e2e8f0">Genomic/Protein FMs • Speech • UAV Vision</text>
+
+    <text x="238" y="129" font-weight="700" fill="#5eead4">Systems   :</text>
+    <text x="334" y="129" fill="#e2e8f0">Graph AML • Edge ESP32 • WebRTC • Cloud RAG</text>
+
+    <text x="238" y="151" font-weight="700" fill="#5eead4">Papers    :</text>
+    <text x="334" y="151" fill="#e2e8f0">6 Peer-Reviewed (TAIMMA, ATC, FISAT, ECTI-CON)</text>
+
+    <text x="238" y="173" font-weight="700" fill="#5eead4">Honors    :</text>
+    <text x="334" y="173" fill="#e2e8f0">1st Prize — FPT Research Festival Summer 2026</text>
+
+    <text x="238" y="195" font-weight="700" fill="#5eead4">Status    :</text>
+    <text x="334" y="195" font-weight="600" fill="#34d399">● Open to AI Engineer / Researcher Roles (Grad. 01/2027)</text>
+  </g>
+
+  
+  <g transform="translate(658, 206)">
+    <rect x="0" y="0" width="22" height="12" rx="2" fill="#1e293b" />
+    <rect x="26" y="0" width="22" height="12" rx="2" fill="#0d9488" />
+    <rect x="52" y="0" width="22" height="12" rx="2" fill="#2dd4bf" />
+    <rect x="78" y="0" width="22" height="12" rx="2" fill="#5eead4" />
+    <rect x="104" y="0" width="22" height="12" rx="2" fill="#38bdf8" />
+    <rect x="130" y="0" width="22" height="12" rx="2" fill="#34d399" />
+  </g>
+</svg>
