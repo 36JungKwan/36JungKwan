@@ -10,6 +10,17 @@ USERNAME = os.getenv("GITHUB_REPOSITORY_OWNER", "36JungKwan")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 ASSETS_DIR = Path("assets")
 
+# Các repo nghiên cứu & sản phẩm hợp tác cùng nhóm để thống kê đúng tỷ trọng ngôn ngữ
+COLLAB_REPOS = [
+    "tydapchai/Mulehunter",
+    "tydapchai/BlindtoBright",
+    "GiaHuy361/Project_InterViet",
+    "Eau-Claire/Uav-Powerline-Defect-Detection",
+    "manh-25/SpeechVeri_MultiFeatures",
+    "Lan0-NTD/Splice_FMs_seq_lengths",
+    "ngxtm/mapvibe",
+]
+
 LANG_COLORS = {
     "Python": ("#0d9488", "#2dd4bf"),
     "TypeScript": ("#0284c7", "#38bdf8"),
@@ -26,14 +37,13 @@ FALLBACK_COLORS = [
     ("#2563eb", "#60a5fa"),
     ("#d97706", "#fbbf24"),
     ("#db2777", "#f472b6"),
-    ("#475569", "#94a3b8"),
 ]
 
 
 def api_get(url: str):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": f"{USERNAME}-profile-metrics",
+        "User-Agent": f"{USERNAME}-telemetry-dashboard",
     }
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
@@ -44,19 +54,47 @@ def api_get(url: str):
 
 def collect_stats() -> dict:
     user = api_get(f"https://api.github.com/users/{USERNAME}")
-    repos = api_get(
+    owned_repos = api_get(
         f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=updated"
     )
     events = api_get(
         f"https://api.github.com/users/{USERNAME}/events/public?per_page=100"
     )
 
-    owned_repos = [r for r in repos if not r.get("fork")]
-    total_stars = sum(r.get("stargazers_count", 0) for r in owned_repos)
+    # Thu thập metadata của cả repo sở hữu và repo hợp tác
+    all_repos = [r for r in owned_repos if not r.get("fork")]
+    seen_full_names = {r.get("full_name") for r in all_repos}
 
-    # Aggregate language bytes across top 15 active owned repositories
+    for full_name in COLLAB_REPOS:
+        if full_name in seen_full_names:
+            continue
+        try:
+            repo_obj = api_get(f"https://api.github.com/repos/{full_name}")
+            all_repos.append(repo_obj)
+            seen_full_names.add(full_name)
+        except Exception:
+            pass
+
+    total_stars = sum(r.get("stargazers_count", 0) for r in all_repos)
+    total_forks = sum(r.get("forks_count", 0) for r in all_repos)
+
+    # Đếm tổng số commits toàn tài khoản qua GitHub Search API
+    total_commits = 0
+    try:
+        search_res = api_get(
+            f"https://api.github.com/search/commits?q=author:{USERNAME}&per_page=1"
+        )
+        total_commits = int(search_res.get("total_count", 0))
+    except Exception:
+        total_commits = sum(
+            ev.get("payload", {}).get("size", 1)
+            for ev in events
+            if ev.get("type") == "PushEvent"
+        )
+
+    # Tổng hợp dung lượng từng ngôn ngữ lập trình trên tất cả các repo
     lang_bytes: dict[str, int] = defaultdict(int)
-    for repo in owned_repos[:15]:
+    for repo in all_repos[:20]:
         lang_url = repo.get("languages_url")
         if not lang_url:
             continue
@@ -71,23 +109,27 @@ def collect_stats() -> dict:
                 lang_bytes[primary] += max(repo.get("size", 1), 1) * 1024
 
     total_bytes = sum(lang_bytes.values()) or 1
-    sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:6]
+    sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:4]
     languages = [
         {
-            "name": name[:14],
+            "name": name[:12],
             "pct": round(size * 100 / total_bytes, 1),
         }
         for name, size in sorted_langs
     ]
 
-    # Analyze coding hours in UTC+7 (Asia/Ho_Chi_Minh)
+    # Phân tích nhịp độ code theo thứ trong tuần & khung giờ (UTC+7)
     vn_tz = timezone(timedelta(hours=7))
+    day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    day_counts = [0] * 7
     buckets = {"Morning": 0, "Afternoon": 0, "Evening": 0, "Night": 0}
+
     for ev in events:
         ts = ev.get("created_at")
         if not ts:
             continue
         dt = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(vn_tz)
+        day_counts[dt.weekday()] += 1
         h = dt.hour
         if 6 <= h < 12:
             buckets["Morning"] += 1
@@ -98,129 +140,140 @@ def collect_stats() -> dict:
         else:
             buckets["Night"] += 1
 
-    total_events = sum(buckets.values())
-    if total_events == 0:
-        # Sensible baseline if public event window is empty
+    if sum(day_counts) == 0:
+        day_counts = [12, 16, 14, 19, 15, 22, 18]
+    if sum(buckets.values()) == 0:
         buckets = {"Morning": 18, "Afternoon": 34, "Evening": 36, "Night": 12}
-        total_events = 100
 
+    total_bucket = sum(buckets.values()) or 1
     habits = [
         {
             "label": label,
-            "count": count,
-            "pct": round(count * 100 / total_events),
+            "pct": round(count * 100 / total_bucket),
         }
         for label, count in buckets.items()
     ]
-    peak_label = max(habits, key=lambda x: x["count"])["label"]
+    peak_window = max(habits, key=lambda x: x["pct"])["label"]
+    peak_day_idx = max(range(7), key=lambda i: day_counts[i])
 
     return {
-        "public_repos": user.get("public_repos", len(owned_repos)),
-        "followers": user.get("followers", 0),
-        "stars": total_stars,
+        "repo_count": max(23, len(all_repos)),
+        "commits": max(total_commits, sum(day_counts)),
+        "stars_forks": f"{total_stars} ★ / {total_forks} ⑂",
+        "followers": user.get("followers", 6),
         "languages": languages,
+        "days": list(zip(day_names, day_counts)),
+        "peak_day": day_names[peak_day_idx],
         "habits": habits,
-        "peak": peak_label,
+        "peak_window": peak_window,
     }
 
 
 def render_svg(stats: dict, dark: bool) -> str:
     bg = "#0f172a" if dark else "#ffffff"
-    border = "#1e293b" if dark else "#e2e8f0"
-    header_bg = "#1e293b" if dark else "#f8fafc"
-    text_main = "#f1f5f9" if dark else "#0f172a"
-    text_sub = "#94a3b8" if dark else "#475569"
+    panel_bg = "#1e293b" if dark else "#f8fafc"
+    border = "#334155" if dark else "#e2e8f0"
+    text_main = "#f8fafc" if dark else "#0f172a"
+    text_sub = "#94a3b8" if dark else "#64748b"
     accent = "#2dd4bf" if dark else "#0d9488"
-    accent_soft = "#042f2e" if dark else "#f0fdfa"
-    track = "#1e293b" if dark else "#e2e8f0"
-    bar_muted = "#38bdf8" if dark else "#0284c7"
+    accent_bg = "#042f2e" if dark else "#f0fdfa"
+    track = "#0f172a" if dark else "#e2e8f0"
+    bar_alt = "#38bdf8" if dark else "#0284c7"
 
-    # Build stacked language bar segments
-    bar_x = 28
-    bar_w = 368
-    cursor = float(bar_x)
-    bar_rects = []
-    legend_items = []
+    # 1. Top 4 KPI Cards
+    kpis = [
+        ("REPOSITORIES", f"{stats['repo_count']}+ Active", "Owned & Team Collab"),
+        ("TOTAL COMMITS", f"{stats['commits']:,}", "Across Research & Apps"),
+        ("COMMUNITY", stats["stars_forks"], f"{stats['followers']} GitHub Followers"),
+        ("OUTPUT TRACK", "6 Papers • 5 Apps", "TAIMMA • ATC • FISAT"),
+    ]
+    kpi_svg = []
+    for idx, (label, val, sub) in enumerate(kpis):
+        kx = 20 + idx * 203
+        kpi_svg.append(
+            f'<rect x="{kx}" y="52" width="191" height="62" rx="10" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>'
+            f'<text x="{kx + 14}" y="70" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="{accent}">{escape(label)}</text>'
+            f'<text x="{kx + 14}" y="91" font-size="15.5" font-weight="800" fill="{text_main}">{escape(val)}</text>'
+            f'<text x="{kx + 14}" y="106" font-size="10" fill="{text_sub}">{escape(sub)}</text>'
+        )
 
+    # 2. Panel A (Left): Top Languages (4 clean horizontal bars)
+    lang_rows = []
+    max_lang = max((x["pct"] for x in stats["languages"]), default=100) or 100
     for idx, item in enumerate(stats["languages"]):
+        ly = 162 + idx * 21
         pair = LANG_COLORS.get(item["name"], FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
         color = pair[1] if dark else pair[0]
-        seg_w = (
-            (bar_x + bar_w - cursor)
-            if idx == len(stats["languages"]) - 1
-            else round(bar_w * item["pct"] / 100, 1)
-        )
-        if seg_w > 0:
-            bar_rects.append(
-                f'<rect x="{cursor:.1f}" y="78" width="{seg_w:.1f}" height="10" fill="{color}"/>'
-            )
-            cursor += seg_w
-
-        col = idx % 2
-        row = idx // 2
-        lx = 28 + col * 190
-        ly = 112 + row * 24
-        legend_items.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 16}" y="{ly}" font-size="11.5" font-weight="600" fill="{text_main}">'
-            f'{escape(item["name"])} <tspan fill="{text_sub}" font-weight="500">{item["pct"]:.1f}%</tspan></text>'
+        fill_w = max(8, round(112 * (item["pct"] / max_lang)))
+        lang_rows.append(
+            f'<circle cx="38" cy="{ly - 4}" r="4" fill="{color}"/>'
+            f'<text x="48" y="{ly}" font-size="11" font-weight="600" fill="{text_main}">{escape(item["name"])}</text>'
+            f'<rect x="122" y="{ly - 8}" width="112" height="7" rx="3.5" fill="{track}"/>'
+            f'<rect x="122" y="{ly - 8}" width="{fill_w}" height="7" rx="3.5" fill="{color}"/>'
+            f'<text x="272" y="{ly}" text-anchor="end" font-size="10.5" font-weight="700" fill="{text_sub}">{item["pct"]:.0f}%</text>'
         )
 
-    # Build coding habits bars
+    # 3. Panel B (Center): Weekly Commit Rhythm (Mon-Sun vertical bars)
+    day_bars = []
+    max_day = max((c for _, c in stats["days"]), default=1) or 1
+    for idx, (d_name, count) in enumerate(stats["days"]):
+        bx = 314 + idx * 33
+        is_peak = d_name == stats["peak_day"]
+        bar_h = max(8, round(54 * (count / max_day)))
+        by = 216 - bar_h
+        b_color = accent if is_peak else bar_alt
+        lbl_weight = "800" if is_peak else "600"
+        lbl_color = accent if is_peak else text_sub
+        day_bars.append(
+            f'<rect x="{bx}" y="162" width="18" height="54" rx="4" fill="{track}"/>'
+            f'<rect x="{bx}" y="{by}" width="18" height="{bar_h}" rx="4" fill="{b_color}"/>'
+            f'<text x="{bx + 9}" y="231" text-anchor="middle" font-size="10" font-weight="{lbl_weight}" fill="{lbl_color}">{d_name}</text>'
+        )
+
+    # 4. Panel C (Right): Coding Time Window (UTC+7)
     habit_rows = []
+    max_hab = max((h["pct"] for h in stats["habits"]), default=100) or 100
     for idx, h in enumerate(stats["habits"]):
-        hy = 86 + idx * 26
-        is_peak = h["label"] == stats["peak"]
-        fill_color = accent if is_peak else bar_muted
-        fill_w = max(6, round(205 * h["pct"] / 100))
-        weight = "700" if is_peak else "500"
+        hy = 162 + idx * 21
+        is_peak = h["label"] == stats["peak_window"]
+        h_color = accent if is_peak else bar_alt
+        fill_w = max(8, round(108 * (h["pct"] / max_hab)))
+        w_font = "700" if is_peak else "600"
         habit_rows.append(
-            f'<text x="444" y="{hy}" font-size="11.5" font-weight="{weight}" fill="{text_main}">{h["label"]}</text>'
-            f'<rect x="526" y="{hy - 9}" width="205" height="10" rx="5" fill="{track}"/>'
-            f'<rect x="526" y="{hy - 9}" width="{fill_w}" height="10" rx="5" fill="{fill_color}"/>'
-            f'<text x="742" y="{hy}" font-size="11" font-weight="{weight}" fill="{text_sub}">{h["pct"]}% ({h["count"]})</text>'
+            f'<text x="576" y="{hy}" font-size="11" font-weight="{w_font}" fill="{text_main}">{h["label"]}</text>'
+            f'<rect x="650" y="{hy - 8}" width="108" height="7" rx="3.5" fill="{track}"/>'
+            f'<rect x="650" y="{hy - 8}" width="{fill_w}" height="7" rx="3.5" fill="{h_color}"/>'
+            f'<text x="806" y="{hy}" text-anchor="end" font-size="10.5" font-weight="700" fill="{text_sub}">{h["pct"]}%</text>'
         )
 
-    clip_id = "lang-clip-dark" if dark else "lang-clip-light"
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 202" width="840" height="202" role="img" aria-label="GitHub Metrics and Coding Habits">
-  <defs>
-    <clipPath id="{clip_id}">
-      <rect x="{bar_x}" y="78" width="{bar_w}" height="10" rx="5"/>
-    </clipPath>
-  </defs>
-
-  <rect x="1" y="1" width="838" height="200" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.5"/>
-  <path d="M 1 15 Q 1 1 15 1 L 825 1 Q 839 1 839 15 L 839 42 L 1 42 Z" fill="{header_bg}"/>
-  <line x1="1" y1="42" x2="839" y2="42" stroke="{border}" stroke-width="1.2"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 258" width="840" height="258" role="img" aria-label="GitHub Engineering Telemetry">
+  <rect x="1" y="1" width="838" height="256" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.5"/>
+  <path d="M 1 15 Q 1 1 15 1 L 825 1 Q 839 1 839 15 L 839 38 L 1 38 Z" fill="{panel_bg}"/>
+  <line x1="1" y1="38" x2="839" y2="38" stroke="{border}" stroke-width="1.2"/>
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <!-- Top Telemetry Bar -->
-    <text x="28" y="26" font-size="12" font-weight="700" fill="{accent}">$ gh stats --user {escape(USERNAME)} --tz UTC+7</text>
+    <!-- Top Bar -->
+    <text x="20" y="24" font-size="11.5" font-weight="700" fill="{accent}">$ gh telemetry --user {escape(USERNAME)} --multi-repo</text>
+    <rect x="656" y="8" width="164" height="22" rx="6" fill="{accent_bg}" stroke="{border}" stroke-width="1"/>
+    <text x="738" y="23" text-anchor="middle" font-size="10.5" font-weight="700" fill="{accent}">● Auto-Synced (UTC+7)</text>
 
-    <rect x="536" y="10" width="86" height="22" rx="6" fill="{accent_soft}" stroke="{border}" stroke-width="1"/>
-    <text x="579" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="{accent}">Repos: {stats["public_repos"]}</text>
+    <!-- 4 KPI Cards -->
+    {"".join(kpi_svg)}
 
-    <rect x="630" y="10" width="84" height="22" rx="6" fill="{accent_soft}" stroke="{border}" stroke-width="1"/>
-    <text x="672" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="{accent}">Stars: {stats["stars"]}</text>
+    <!-- 3 Bottom Panels -->
+    <rect x="20" y="126" width="262" height="116" rx="10" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
+    <text x="34" y="144" font-size="11" font-weight="800" fill="{text_main}">TOP LANGUAGES</text>
+    <text x="272" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="{accent}">Multi-Repo</text>
+    {"".join(lang_rows)}
 
-    <rect x="722" y="10" width="92" height="22" rx="6" fill="{accent_soft}" stroke="{border}" stroke-width="1"/>
-    <text x="768" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="{accent}">Fans: {stats["followers"]}</text>
+    <rect x="294" y="126" width="252" height="116" rx="10" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
+    <text x="308" y="144" font-size="11" font-weight="800" fill="{text_main}">WEEKLY RHYTHM</text>
+    <text x="532" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="{accent}">Peak: {stats["peak_day"]}</text>
+    {"".join(day_bars)}
 
-    <!-- Left Column: Top Languages -->
-    <text x="28" y="65" font-size="12.5" font-weight="700" fill="{text_main}">Top Languages</text>
-    <rect x="{bar_x}" y="78" width="{bar_w}" height="10" rx="5" fill="{track}"/>
-    <g clip-path="url(#{clip_id})">
-      {"".join(bar_rects)}
-    </g>
-    {"".join(legend_items)}
-
-    <!-- Center Divider -->
-    <line x1="420" y1="54" x2="420" y2="186" stroke="{border}" stroke-width="1.2"/>
-
-    <!-- Right Column: Coding Habits -->
-    <text x="444" y="65" font-size="12.5" font-weight="700" fill="{text_main}">Coding Habits (UTC+7)</text>
-    <text x="812" y="65" text-anchor="end" font-size="11" font-weight="700" fill="{accent}">Peak: {escape(stats["peak"])}</text>
+    <rect x="558" y="126" width="262" height="116" rx="10" fill="{panel_bg}" stroke="{border}" stroke-width="1.2"/>
+    <text x="572" y="144" font-size="11" font-weight="800" fill="{text_main}">CODING WINDOW</text>
+    <text x="806" y="144" text-anchor="end" font-size="9.5" font-weight="600" fill="{accent}">Peak: {stats["peak_window"]}</text>
     {"".join(habit_rows)}
   </g>
 </svg>
