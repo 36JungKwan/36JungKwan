@@ -51,22 +51,6 @@
 
 </div>
 
-### Live Academic & Writing Feed
-
-<!-- LIVE_SYNC:START -->
-- **Academic Tracking ([Google Scholar](https://scholar.google.com/citations?user=Jiz3Ey4AAAAJ&hl=en)):** **6** Peer-Reviewed Papers
-- **Latest Technical Notes ([36jungkwan.github.io/notes](https://36jungkwan.github.io/notes)):** Upcoming deep-dives on *Multimodal Variant Pathogenicity* & *Graph AML under 1:980 Imbalance*.
-- <sub>Auto-synced via GitHub Actions on `2026-12-14 13:56 UTC+7`</sub>
-<!-- LIVE_SYNC:END -->
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-    <img alt="" src="./assets/divider-light.svg" width="100%" />
-  </picture>
-</div>
-
 ### Research & Engineering Topology
 
 <div align="center">
@@ -76,6 +60,24 @@
     <img alt="Research and Engineering Topology" src="./assets/graph-light.svg" width="100%" />
   </picture>
 </div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+    <img alt="" src="./assets/divider-light.svg" width="100%" />
+  </picture>
+</div>
+
+### Featured Engineering & Product Projects (5 Systems)
+
+| Project | Context & Stack | Key Highlights & Metrics | Links |
+| :--- | :--- | :--- | :--- |
+| **INTER-VIET** | **Start-up Product** &bull; `FastAPI` `WebRTC` `OpenAI Realtime` `Gemini Live` | Live AI career-readiness platform featuring CV-to-JD intelligence and low-latency bidirectional voice mock interviews with automatic model fallback | [Live](https://www.interviet.site/) &bull; [Code](https://github.com/GiaHuy361/Project_InterViet) &bull; [Details](https://36jungkwan.github.io/projects/inter-viet) |
+| **MuleHunter AI** | **MoMo Tech Contest 2026** &bull; `LightGBM` `XGBoost` `Memgraph` `XAI` | Graph-assisted AML system across 5.08M transactions (1:980 imbalance) achieving **0.9913 ROC-AUC**, **100% blind-test recall**, and **312 ms** CPU inference | [Code](https://github.com/tydapchai/Mulehunter) &bull; [Details](https://36jungkwan.github.io/projects/mulehunter-ai) |
+| **BlindtoBright** | **Vietnam AI Talent** &bull; `PyTorch` `ST-GCN + Transformer` `Gemini` `ESP32` | Real-time bidirectional 472-class Vietnamese Sign Language & assistive AI (**88.4% Top-1**, **< 380 ms** latency) on **< $11** ESP32 + I2S DAC hardware | [Code](https://github.com/tydapchai/BlindtoBright) &bull; [Details](https://36jungkwan.github.io/projects/blindtobright) |
+| **Heritage Connection** | **GOVIETNAMEZE** &bull; `FastAPI` `Qdrant` `Google Gemini` `PostgreSQL` | Coordinated 3-agent streaming system with OCR-backed semantic RAG and persona-aligned artisan digital twins | [Live](https://www.govietnameze.vn/) &bull; [Code](https://github.com/36JungKwan/Agents_tho_thanh_mau) &bull; [Details](https://36jungkwan.github.io/projects/heritage-connection) |
+| **MapVibe** | **AWS First Cloud AI Journey** &bull; `Bedrock` `Lambda` `Textract` `pgvector` | End-to-end AWS serverless contextual dining discovery indexing **5,000+ venues** with automated menu OCR and image moderation | [Live](https://www.pvpwork.com/) &bull; [Code](https://github.com/ngxtm/mapvibe) &bull; [Details](https://36jungkwan.github.io/projects/mapvibe) |
 
 <div align="center">
   <picture>
@@ -137,14 +139,14 @@
 
 <div align="center">
 
-<!-- Self-Hosted GitHub Metrics & Coding Habits -->
+<!-- Compact Self-Hosted GitHub Metrics & Coding Habits -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-  <img alt="GitHub Metrics and Coding Habits" src="./assets/metrics-light.svg" width="100%" />
+  <img alt="GitHub Metrics and Coding Habits" src="./assets/metrics-light.svg" width="540" />
 </picture>
 
-<br />
+<br /><br />
 
 <!-- Teal Contribution Snake -->
 <picture>
