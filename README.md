@@ -169,5 +169,5 @@
 <!-- LIVE_SYNC:START -->
 - **Academic Tracking ([Google Scholar](https://scholar.google.com/citations?user=Jiz3Ey4AAAAJ&hl=en)):** **6** Peer-Reviewed Papers
 - **Latest Technical Notes ([36jungkwan.github.io/notes](https://36jungkwan.github.io/notes)):** Upcoming deep-dives on *Multimodal Variant Pathogenicity* & *Graph AML under 1:980 Imbalance*.
-- <sub>Auto-synced via GitHub Actions on `2026-12-16 03:07 UTC+7`</sub>
+- <sub>Auto-synced via GitHub Actions on `2026-12-16 19:11 UTC+7`</sub>
 <!-- LIVE_SYNC:END -->
